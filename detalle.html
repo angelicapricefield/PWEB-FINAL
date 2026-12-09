@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de la Obra - Galería de Arte MK</title>
+    <link rel="stylesheet" href="detalle-producto.css">
+</head>
+<body>
+
+    <header>
+        <a href="indice.html" class="volver-link">&larr; Volver a la tienda</a>
+        <h1>Galería de Arte MK</h1>
+    </header>
+
+    <main class="detalle-contenedor">
+        <div class="imagen-panel">
+            <img id="obra-imagen" src="" alt="Obra de arte" class="foto-obra">
+        </div>
+
+        <div class="info-panel">
+            <span id="obra-categoria" class="etiqueta">Categoría</span>
+            <h2 id="obra-titulo">Cargando obra...</h2>
+            <p id="obra-precio" class="precio">$0.00</p>
+            
+            <h3>Descripción de la pieza</h3>
+            <p id="obra-descripcion" class="descripcion"></p>
+
+            <ul class="ficha-tecnica">
+                <li><strong>Técnica:</strong> <span id="obra-tecnica">-</span></li>
+                <li><strong>Dimensiones:</strong> <span id="obra-dimensiones">-</span></li>
+                <li><strong>Autenticidad:</strong> Piezas limitadas con folio y certificado firmado</li>
+            </ul>
+
+            <button type="button" class="btn-cerrar" onclick="window.close()">Cerrar pestaña</button>
+        </div>
+    </main>
+
+    <script>
+        // Base de datos de descripciones para cada producto
+        const obras = {
+            pintura1: {
+                titulo: "Pavo Real",
+                categoria: "Pintura en Acrílico",
+                precio: "$3,800.00 MXN",
+                imagen: "Pintura1.png",
+                tecnica: "Acrilico sobre tablero de densidad media",
+                dimensiones:  "37 x 20 x 10 cm",
+                descripcion: "Inspirado en los bordados tenangos del bello estado de Hidalgo, se muestra un lindo pavo real monocromatico, elegante, la técnica usada emula las hebras de hilo como si fuera un bordado. La caja contiene dos velas aromáticas y una botella de tequila artesanal."
+            },
+            pintura2: {
+                titulo: "Alebrije de colores",
+                categoria: "Pintura en Acrílico",
+                precio: "$4,000.00 MXN",
+                imagen: "Pintura2.png",
+                tecnica: "Acrílico sobre tablero de densidad media",
+                dimensiones: "37 x 20 x 10 cm",
+                descripcion: "Inspirado en los bordados tenangos de nuestras artesanas otomíes y tepehuas en Tenango de Doria, Hidalgo, un dibujo de flora y fauna fantática de un alebrije con colores vibrantes sobre un fondo megro. La caja contiene dos velas aromáticas y una botella de tequila artesanal."
+            },
+            escultura: {
+                titulo: "Ardilla Monocromatica",
+                categoria: "Pintura en Acrílico",
+                precio: "$2,500.00 MXN",
+                imagen: "Pintura3.png",
+                tecnica: "Acrílico sobre tablero de densidad media",
+                dimensiones: "37 x 20 x 10 cm",
+                descripcion: "Inspirado en los bordados tenangos de nuestras artesanas otomíes y tepehuas en Tenango de Doria, Hidalgo, un dibujo de flora y fauna fantática de una ardilla monocromatica. La caja contiene dos velas aromáticas y una botella de tequila artesanal."
+            },
+            grabado1: {
+                titulo: "Vuelo Cyan",
+                categoria: "Pintura en Acrílico",
+                precio: "$3,800.00 MXN",
+                imagen: "Pintura4.png",
+                tecnica: "Acrílico sobre tablero de densidad media",
+                dimensiones: "37 x 20 x 10 cm",
+                descripcion: "Inspirado en los bordados tenangos de nuestras artesanas otomíes y tepehuas en Tenango de Doria, Hidalgo, atribuido a Josefina Jose Tavera en los 60's hacemos homenaje con un dibujo de flora y fauna fantástica de un ave alzando vuelo. La caja contiene dos velas aromáticas y una botella de tequila artesanal."
+            },
+            linoleo: {
+                titulo: "Cabagallo",
+                categoria: "Pintura en Acrílico",
+                precio: "$3,800.00 MXN",
+                imagen: "Pintura5.png",
+                tecnica: "Acrílico sobre tablero de densidad media",
+                dimensiones: "37 x 20 x 10 cm",
+                descripcion: "Inspirado en los bordados tenangos de nuestras artesanas otomíes y tepehuas en Tenango de Doria, Hidalgo, atribuido a Josefina Jose Tavera en los 60's hacemos homenaje con un dibujo de flora y fauna fantástica, una fusión de un equino con un fasiánido. La caja contiene dos velas aromáticas y una botella de tequila artesanal."
+            }
+        };
+
+        // Obtener el ID de la URL (?id=...)
+        const params = new URLSearchParams(window.location.search);
+        const idObra = params.get("id");
+        const obra = obras[idObra];
+
+        if (obra) {
+            document.title = `${obra.titulo} - Galería de Arte MK`;
+            document.getElementById("obra-imagen").src = obra.imagen;
+            document.getElementById("obra-imagen").alt = obra.titulo;
+            document.getElementById("obra-categoria").textContent = obra.categoria;
+            document.getElementById("obra-titulo").textContent = obra.titulo;
+            document.getElementById("obra-precio").textContent = obra.precio;
+            document.getElementById("obra-descripcion").textContent = obra.descripcion;
+            document.getElementById("obra-tecnica").textContent = obra.tecnica;
+            document.getElementById("obra-dimensiones").textContent = obra.dimensiones;
+        } else {
+            document.getElementById("obra-titulo").textContent = "Obra no encontrada";
+            document.getElementById("obra-descripcion").textContent = "Selecciona un producto válido desde el catálogo principal.";
+        }
+    </script>
+</body>
+</html>

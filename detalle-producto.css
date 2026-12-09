@@ -1,0 +1,149 @@
+/* Reinicio general para márgenes, rellenos y cálculo de cajas */
+* {
+    margin: 0; /* Elimina márgenes externos por defecto */
+    padding: 0; /* Elimina rellenos internos por defecto */
+    box-sizing: border-box; /* Incluye bordes y padding dentro del ancho y alto */
+    font-family: Arial, Helvetica, sans-serif; /* Tipografía base */
+}
+
+/* Estilos del cuerpo principal */
+body {
+    background-color: #121216; /* Fondo oscuro coherente con la galería */
+    color: #e0e0e0; /* Color de texto claro */
+    min-height: 100vh; /* Altura mínima igual a toda la ventana */
+}
+
+/* Cabecera superior */
+header {
+    display: flex; /* Activa Flexbox */
+    justify-content: space-between; /* Separa el enlace de regreso y el título */
+    align-items: center; /* Centra verticalmente los elementos */
+    padding: 18px 40px; /* Espaciado interno */
+    background-color: #18181f; /* Fondo oscuro ligeramente diferenciado */
+    border-bottom: 2px solid #b59a57; /* Línea inferior dorada */
+}
+
+/* Enlace para regresar a index.html */
+.volver-link {
+    color: #b59a57; /* Color dorado */
+    text-decoration: none; /* Sin subrayado */
+    font-weight: bold; /* Negrita */
+    font-size: 14px; /* Tamaño legible */
+}
+
+.volver-link:hover {
+    text-decoration: underline; /* Subraya al pasar el cursor */
+}
+
+/* Título principal */
+header h1 {
+    font-size: 20px; /* Tamaño del título */
+    letter-spacing: 2px; /* Separación entre letras */
+    text-transform: uppercase; /* Mayúsculas */
+}
+
+/* Contenedor principal de la ficha */
+.detalle-contenedor {
+    display: flex; /* Coloca imagen y descripción lado a lado */
+    gap: 35px; /* Separación entre columnas */
+    max-width: 960px; /* Ancho máximo centrado */
+    margin: 40px auto; /* Centrado horizontal y margen superior */
+    padding: 25px; /* Relleno interno */
+    background-color: #1c1c24; /* Fondo de tarjeta amplia */
+    border: 1px solid #33333d; /* Borde sutil */
+    border-radius: 6px; /* Esquinas redondeadas */
+    flex-wrap: wrap; /* Permite acomodo en pantallas estrechas */
+}
+
+/* Panel izquierdo de la imagen */
+.imagen-panel {
+    flex: 1; /* Ocupa una parte proporcional */
+    min-width: 260px; /* Ancho mínimo antes de envolver */
+}
+
+/* Fotografía de la obra */
+.foto-obra {
+    width: 100%; /* Ocupa el ancho del panel */
+    max-height: 420px; /* Altura máxima controlada */
+    object-fit: cover; /* Recorta proporcionalmente sin deformar */
+    border-radius: 4px; /* Bordes suaves */
+    border: 1px solid #444452; /* Borde sutil */
+}
+
+/* Panel derecho con información */
+.info-panel {
+    flex: 1.2; /* Ligeramente más ancho que el panel de imagen */
+    min-width: 280px; /* Ancho mínimo */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Elementos apilados */
+    gap: 14px; /* Separación vertical entre bloques */
+}
+
+/* Etiqueta superior */
+.etiqueta {
+    align-self: flex-start; /* Ajusta al contenido */
+    background-color: #2a2619; /* Fondo oscuro cálido */
+    color: #b59a57; /* Texto dorado */
+    padding: 4px 10px; /* Relleno pequeño */
+    border-radius: 4px; /* Bordes redondeados */
+    font-size: 12px; /* Texto pequeño */
+    font-weight: bold; /* Negrita */
+    text-transform: uppercase; /* Mayúsculas */
+}
+
+/* Nombre de la obra */
+.info-panel h2 {
+    font-size: 28px; /* Tamaño destacado */
+    color: #ffffff; /* Blanco puro */
+}
+
+/* Precio de la pieza */
+.precio {
+    font-size: 22px; /* Tamaño visible */
+    font-weight: bold; /* Negrita */
+    color: #b59a57; /* Color dorado */
+}
+
+/* Subtítulo de descripción */
+.info-panel h3 {
+    font-size: 16px; /* Tamaño medio */
+    color: #b59a57; /* Color dorado */
+    margin-top: 4px; /* Separación superior */
+}
+
+/* Párrafo descriptivo */
+.descripcion {
+    font-size: 15px; /* Tamaño cómodo de lectura */
+    line-height: 1.6; /* Interlineado amplio */
+    color: #d6d6de; /* Gris claro */
+}
+
+/* Lista de ficha técnica */
+.ficha-tecnica {
+    list-style: none; /* Quita viñetas por defecto */
+    background-color: #14141b; /* Fondo más oscuro */
+    padding: 14px; /* Relleno interno */
+    border-radius: 4px; /* Esquinas redondeadas */
+    border-left: 3px solid #b59a57; /* Barra lateral dorada */
+    display: flex; /* Flexbox vertical */
+    flex-direction: column; /* Elementos en columna */
+    gap: 8px; /* Espacio entre renglones */
+    font-size: 14px; /* Tamaño estándar */
+}
+
+/* Botón para cerrar pestaña */
+.btn-cerrar {
+    margin-top: 8px; /* Separación superior */
+    align-self: flex-start; /* Ancho según su texto */
+    padding: 10px 18px; /* Relleno del botón */
+    background-color: #b59a57; /* Fondo dorado */
+    color: #121216; /* Texto oscuro para contraste */
+    border: none; /* Sin borde extra */
+    border-radius: 4px; /* Esquinas redondeadas */
+    font-weight: bold; /* Negrita */
+    cursor: pointer; /* Cursor de mano */
+}
+
+.btn-cerrar:hover {
+    background-color: #cbb06a; /* Tono ligeramente más claro al pasar el cursor */
+}
